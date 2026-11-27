@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --font-caveat: "Caveat Brush", "Comic Sans MS", "Chalkboard SE", "Comic Neue", cursive;
+  --color-accent: #d5fd51;
+  --color-accent-foreground: #000000;
+  --color-background: #000000;
+  --color-foreground: #ffffff;
+  --color-card: #1a1a1a;
+  --color-card-foreground: #ffffff;
+  --color-muted: #2a2a2a;
+  --color-muted-foreground: #a3a3a3;
+  --color-border: #333333;
+  --color-input: #1f1f1f;
+  --color-ring: #d5fd51;
+  --color-destructive: #ef4444;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+}
+
+* {
+  border-color: var(--color-border);
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-accent) 85%, #000000) #141414;
+}
+
+html {
+  overflow-x: clip;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-accent) #121212;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #000000;
+  background-image:
+    radial-gradient(ellipse 90% 60% at 15% -5%, #2d2d32 0%, transparent 55%),
+    radial-gradient(ellipse 70% 50% at 95% 15%, #242428 0%, transparent 50%),
+    radial-gradient(ellipse 60% 70% at 5% 85%, #1f1f24 0%, transparent 55%),
+    radial-gradient(ellipse 80% 55% at 90% 95%, #1a1a1e 0%, transparent 50%),
+    radial-gradient(ellipse 50% 40% at 50% 40%, #18181c 0%, transparent 60%),
+    linear-gradient(160deg, #1a1a1f 0%, #0d0d10 45%, #000000 100%);
+  background-attachment: fixed;
+  color: var(--color-foreground);
+  font-family: var(--font-caveat);
+  -webkit-font-smoothing: antialiased;
+  scrollbar-width: thin;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: linear-gradient(180deg, #141414 0%, #0a0a0a 100%);
+  border-left: 1px solid #222222;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #e8ff7a 0%, var(--color-accent) 45%, #9fc93a 100%);
+  border: 2px solid #141414;
+  border-radius: 999px;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--color-accent) 35%, transparent);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #f0ff9a 0%, #e2ff66 50%, var(--color-accent) 100%);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--color-accent) 55%, transparent);
+}
+
+*::-webkit-scrollbar-thumb:active {
+  background: var(--color-accent);
+}
+
+*::-webkit-scrollbar-corner {
+  background: #0a0a0a;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-accent) 40%, transparent);
+}
+
+input,
+textarea,
+button {
+  font-family: inherit;
+}

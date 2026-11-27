@@ -1,0 +1,26 @@
+{
+  "name": "memepad",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "packages/shared",
+    "packages/contracts",
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:api": "npm run dev -w @memepad/api",
+    "dev:web": "npm run dev -w @memepad/web",
+    "build": "npm run build -w @memepad/web",
+    "start:api": "npm run start -w @memepad/api",
+    "typecheck": "npm run typecheck -w @memepad/shared -w @memepad/api -w @memepad/web",
+    "test": "npm run test -w @memepad/shared -w @memepad/api -w @memepad/web",
+    "test:contracts": "npm run test -w @memepad/contracts"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
