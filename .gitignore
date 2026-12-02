@@ -4,6 +4,7 @@ coverage
 .env.local
 *.log
 .DS_Store
+package-lock.json
 packages/contracts/artifacts
 packages/contracts/cache
 packages/contracts/typechain-types
