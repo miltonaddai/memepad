@@ -27,7 +27,7 @@ Open the web app and start trading. The first demo wallet is active by default. 
 All data is generated at API startup from a deterministic seed:
 
 - 15 coins with images from `apps/web/public/assets`
-- 6 demo wallets and 24 background trader wallets with randomly generated addresses
+- 6 demo wallets and 24 sample trader wallets with randomly generated addresses
 - roughly 1,300 historical trades, plus comments, page views and bookmarks
 - a background market that places new trades every few seconds, so prices and rankings keep moving
 

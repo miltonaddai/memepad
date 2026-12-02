@@ -13,7 +13,7 @@ export interface SeedOptions {
   clock?: Clock;
   coinCount?: number;
   demoAccounts?: number;
-  traders?: number;
+  sampleTraders?: number;
   history?: boolean;
 }
 
@@ -51,20 +51,20 @@ function runTrade(
 ): void {
   const { store, ledger } = market;
   const useDemo = allowDemo && store.accounts.length > 0 && rng.chance(0.08);
-  const trader = useDemo ? rng.pick(store.accounts).address : rng.pick(store.traders);
-  const holding = ledger.coinBalanceOf(coin, trader);
+  const sampleTrader = useDemo ? rng.pick(store.accounts).address : rng.pick(store.sampleTraders);
+  const holding = ledger.coinBalanceOf(coin, sampleTrader);
 
   try {
     if (holding > 0n && rng.chance(0.42)) {
       const fraction = BigInt(rng.int(20, 100));
       const amount = (holding * fraction) / 100n;
-      if (amount > 0n) market.swap(trader, coin, "sell", formatEther(amount), at);
+      if (amount > 0n) market.swap(sampleTrader, coin, "sell", formatEther(amount), at);
       return;
     }
     const maxBuy = (useDemo ? 0.3 : 0.6) * scale;
     const ethAmount = ethToWei(Number(rng.float(0.01, Math.max(0.02, maxBuy)).toFixed(4)));
-    if (ledger.ethBalanceOf(trader) > ethAmount) {
-      market.swap(trader, coin, "buy", formatEther(ethAmount), at);
+    if (ledger.ethBalanceOf(sampleTrader) > ethAmount) {
+      market.swap(sampleTrader, coin, "buy", formatEther(ethAmount), at);
     }
   } catch {
     return;
@@ -86,10 +86,10 @@ export function createSeededMarket(options: SeedOptions): Market {
     ledger.fund(address, ethToWei(25));
   }
 
-  const traderCount = options.traders ?? 24;
-  for (let i = 0; i < traderCount; i++) {
+  const sampleTraderCount = options.sampleTraders ?? 24;
+  for (let i = 0; i < sampleTraderCount; i++) {
     const address = ledger.newAddress();
-    store.traders.push(address);
+    store.sampleTraders.push(address);
     ledger.fund(address, ethToWei(500));
   }
 
@@ -119,7 +119,7 @@ export function createSeededMarket(options: SeedOptions): Market {
         symbol: entry.symbol,
         description: entry.description,
         imageUrl: entry.image,
-        creator: rng.pick(store.traders),
+        creator: rng.pick(store.sampleTraders),
         devBuyWei: devBuy,
         createdAt: event.at,
       });
@@ -134,7 +134,7 @@ export function createSeededMarket(options: SeedOptions): Market {
     addresses.forEach((coin, index) => {
       const commentCount = rng.int(1, 6);
       for (let i = 0; i < commentCount; i++) {
-        const author = rng.chance(0.15) ? rng.pick(store.accounts).address : rng.pick(store.traders);
+        const author = rng.chance(0.15) ? rng.pick(store.accounts).address : rng.pick(store.sampleTraders);
         const at = rng.int(createdAt[index], now - 1_000);
         market.addComment(coin, author, rng.pick(COMMENT_LINES), at);
       }
@@ -156,7 +156,7 @@ export function createSeededMarket(options: SeedOptions): Market {
 
 export function simulateTrade(market: Market, rng: Rng): void {
   const coins = [...market.store.coins.keys()];
-  if (!coins.length || !market.store.traders.length) return;
+  if (!coins.length || !market.store.sampleTraders.length) return;
   runTrade(market, rng, rng.pick(coins), market.now(), false, 0.4);
 }
 

@@ -35,7 +35,7 @@ export class Store {
   readonly views: ViewRecord[] = [];
   readonly media = new Map<string, MediaRecord>();
   readonly accounts: WalletAccount[] = [];
-  readonly traders: string[] = [];
+  readonly sampleTraders: string[] = [];
 
   addTrade(trade: LedgerTrade): void {
     this.trades.push(trade);
